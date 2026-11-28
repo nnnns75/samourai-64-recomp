@@ -5,7 +5,7 @@
 **Samurai Shodown 64 (Samurai Spirits 64), rebuilt as a native program.**<br>
 An unofficial port of SNK's 1997 Hyper Neo Geo 64 arcade fighter, built from the arcade ROMs you own.
 
-[Français](README.fr.md) · [Build guide](docs/BUILD.md) · [Status](#status) · [Credits](#credits-and-licences)
+[Français](README.fr.md) · [Changes](CHANGELOG.md) · [Build guide](docs/BUILD.md) · [Status](#status) · [Credits](#credits-and-licences)
 
 </div>
 
@@ -25,7 +25,7 @@ Hyper Neo Geo 64 hardware (video, 3D, sound, I/O board). It is the same approach
 
 ## Status
 
-Early but playable. Tested so far (Wine on a Steam Deck, with a window and headless):
+Playable. Tested so far (Wine on a Steam Deck, with a window and headless):
 
 | Works | To check / not done |
 |---|---|
@@ -33,10 +33,11 @@ Early but playable. Tested so far (Wine on a Steam Deck, with a window and headl
 | Coin, start, mode and fighter select | Widescreen and the high-resolution 3D option (inherited from ReBuriki) are untested on this game |
 | Full fights in colour (2D layers, textured 3D fighters and stages, HUD, combos) | Arcade settings (difficulty, free play, blood...): need this game's save-memory addresses |
 | Window / borderless / full screen, scaling and filters, keyboard and controller menus | Online play and "Unlock Silber" are Buriki One features: disabled (greyed out) |
+| Display fixes: palettes load (vblank status register), and the 3D picture now reaches the bottom of the screen (shifted projection window) | |
 | | Windows `Setup.exe` installer is not adapted yet; building is done with the scripts in `tools/sams64` |
 
-Only the `sams64` set (Samurai Shodown 64, MAME revision) is supported for now. `sams64_2` (Warriors Rage), Fatal
-Fury: Wild Ambition, Beast Busters, Xtreme Rally and Roads Edge are not.
+Only the `sams64` set (Samurai Shodown 64, MAME revision) is supported here. Its sequel, Warriors Rage (`sams64_2`), has
+its own repository (SamuRecomp 2); Fatal Fury: Wild Ambition, Beast Busters, Xtreme Rally and Roads Edge are not supported.
 
 ## Build it
 

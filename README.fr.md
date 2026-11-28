@@ -24,7 +24,7 @@ Pas un émulateur : le programme MIPS de l'arcade est traduit en C avec N64Recom
 
 ## État
 
-Précoce mais jouable (testé avec Wine sur Steam Deck, en fenêtre et sans écran) : démarrage, logos, mode démo,
+Jouable (testé avec Wine sur Steam Deck, en fenêtre et sans écran) : démarrage, logos, mode démo,
 écran titre, pièce, start, choix du mode et du personnage, combats complets en couleurs (2D, 3D texturée, décors,
 interface, combos), options d'affichage et de manette.
 
@@ -33,7 +33,11 @@ définition (hérités de ReBuriki, non testés sur ce jeu), les options d'arcad
 il faut les adresses de la sauvegarde de ce jeu), l'installeur Windows `Setup.exe` (pas encore adapté).
 Le jeu en ligne et « Unlock Silber » sont propres à Buriki One : désactivés (grisés).
 
-Seul le jeu `sams64` (révision MAME) est géré pour l'instant.
+Corrections d'affichage : les palettes se chargent (registre d'état vblank) et l'image 3D descend maintenant jusqu'en bas
+de l'écran (fenêtre de projection décalée mal interprétée).
+
+Seul le jeu `sams64` (révision MAME) est géré ici. Sa suite, Warriors Rage (`sams64_2`), a son propre dépôt
+(SamuRecomp 2).
 
 ## Construire
 
