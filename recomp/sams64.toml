@@ -1,0 +1,26 @@
+# Configuration N64Recomp pour Samurai Shodown 64 (Samurai Spirits 64). Derivee de recomp/buriki.toml (MIT).
+# La carte memoire vient du crt0 de la ROM (voir BOOT_PLAN.md). Deux sections, voir tools/sections_sams64.py :
+#   .text  code du jeu     0x800C0000..0x8015EB00   (ROM 0x5360..0xA3E60)
+#   .stub  amorce/crt0     0x80001000..0x800012D8   (ROM 0x200..)
+[input]
+symbols_file_path = "sams64.syms.toml"
+rom_file_path = "../work/recomp_rom.bin"
+output_func_path = "generated"
+functions_per_output_file = 100
+recomp_include = "#include \"recomp.h\"\n#include \"kernel_sams64.h\""
+trace_mode = true
+# Meme BIOS que Buriki One: Status.FR=1 (32 registres flottants 64 bits). A reverifier au boot.
+uses_mips3_float_mode = true
+
+[patches]
+# Fonctions "noyau" trouvees dans le code du jeu par extract_sams64.py sur ta ROM.
+# A reecrire a la main dans le runtime (kernel.cpp), comme ReBuriki le fait pour les siennes:
+ignored = [
+    "func_800C9F90",   # ecriture d'une entree TLB (mtc0 EntryHi/EntryLo0/EntryLo1/Index/PageMask, tlbwi)
+    "func_800CA018",   # mode du cache (mfc0/mtc0 Config)
+    "func_800CA03C",   # vidage des deux caches + mode (mfc0/mtc0 Config, instructions 'cache')
+    "func_800CA124",   # mode du cache (mfc0/mtc0 Config) + instructions 'cache'
+    "func_800CA09C",   # invalidation du cache de donnees (instruction 'cache', 0x80000000-0x80002000)
+    "func_800CA0E0",   # invalidation du cache (instruction 'cache', 0x80300000-0x80304000)
+]
+# Le gestionnaire d'exceptions (0x80000800, source ROM 0x500) n'est pas recompile: voir BOOT_PLAN.md.
