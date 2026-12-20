@@ -1,0 +1,37 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Samurai Shodown 64",
+  "wikidata": "Q3283604",
+  "system": "Arcade",
+  "type": "recomp",
+  "project": "SamuRecomp",
+  "status": "playable",
+  "approach": "Static recompilation with N64Recomp and a hand-written Hyper Neo Geo 64 hardware model, based on ReBuriki",
+  "original": {
+    "revision": "MAME set sams64",
+    "files": [
+      {
+        "name": "sams64.zip"
+      },
+      {
+        "name": "hng64.zip"
+      }
+    ]
+  },
+  "maintainers": [
+    {
+      "name": "nnnns75",
+      "link": "https://github.com/nnnns75"
+    }
+  ],
+  "links": [
+    {
+      "label": "Build guide",
+      "url": "https://github.com/nnnns75/samourai-64-recomp/blob/main/docs/BUILD.md"
+    }
+  ],
+  "tags": [
+    "Hyper Neo Geo 64"
+  ],
+  "notes": "Bring your own ROMs. You build it yourself on Linux; the result is a Windows program that runs with Wine, Proton or on Windows."
+}
